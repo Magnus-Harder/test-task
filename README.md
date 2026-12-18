@@ -3,6 +3,8 @@
 Predict a positive continuous target from six noisy, heavily-missing predictors. **The task is knowing how to choose you interval.**
 Submit a point prediction and an interval; the interval is what we rank.
 
+**Leaderboard: <https://magnus-harder.github.io/test-task/>**
+
 ## Files
 
 | file | rows | columns |
@@ -33,8 +35,56 @@ predicting, and **only `target_noisy` is in train**.
 
 ## Submission
 
-To be decided, currently probably based on submitting/sending a named excel file with the columns filled in. "Fill the four columns in `test_public.csv`, same rows, same order. **Predictions in raw units**, same scale as `target_noisy`: `predicted_target`, `lower_bound`,
-`upper_bound` (90% interval), and `predicted_flipflop_prob` ∈ [0,1].
+Fill the four empty columns of `test_public.csv`, same rows, same order. **Predictions in raw units**,
+same scale as `target_noisy`:
+
+| column | meaning |
+|---|---|
+| `predicted_target` | point prediction, > 0 |
+| `lower_bound`, `upper_bound` | 90% interval, > 0, `lower_bound` ≤ `upper_bound` |
+| `predicted_flipflop_prob` | ∈ [0, 1]; optional; leave the whole column empty to skip the cross-entropy |
+
+Do not rename columns, or sort, filter or reorder rows: scoring joins on row order, and the
+feature columns must be unchanged.
+
+### How to submit
+
+1. Download `simulation/train.csv` and `simulation/test_public.csv`.
+2. Fill in the prediction columns and save as CSV.
+3. *(optional)* check the format locally:
+   ```bash
+   uv run benchmark-score my_submission.csv --check
+   ```
+4. Open a [new submission issue](https://github.com/Magnus-Harder/test-task/issues/new?template=submission.yml),
+   give your entry a name, and drag the CSV into the **Submission file** box. Wait for the upload
+   link to appear before submitting.
+5. A bot scores the file within a minute or two, replies on the issue with your metrics and rank,
+   closes it, and adds you to the [leaderboard](https://magnus-harder.github.io/test-task/).
+   If the file is malformed the reply says which rows are wrong; fix it and open a new issue.
+
+Submissions are unlimited and every one is scored on the full test set. The leaderboard is ranked
+by MIS (lower is better).
+
+### Run the scorer yourself
+
+`test.csv` (the answer key) is not public, so the repo only holds an encrypted copy. Organisers
+with the key can score locally:
+
+```bash
+uv sync
+uv run benchmark-baseline                              # writes baselines/bayesian_ridge.csv
+uv run benchmark-score baselines/bayesian_ridge.csv    # needs simulation/test.csv
+uv run pytest                                          # end-to-end tests skip without the key
+```
+
+### Organiser setup
+
+- Encrypt the key with `ANSWER_KEY_PASSPHRASE=... scripts/encrypt_key.sh` and commit
+  `simulation/test.csv.gpg`. The plaintext `simulation/test.csv` is gitignored.
+- Store the same passphrase as the repository secret `ANSWER_KEY_PASSPHRASE`.
+- Enable GitHub Pages from `main`, folder `/docs`.
+- If the data is regenerated, re-encrypt the key, re-run `uv run benchmark-baseline`, and rebuild
+  `docs/leaderboard.json`: old entries were scored against the old key.
 
 ## Metrics
 
@@ -64,8 +114,9 @@ $$\mathrm{CE} = -\frac{1}{n}\sum_{i=1}^{n}\Big[z_i \log \hat p_i + (1 - z_i)\log
 
 ## Baseline
 
-Bayesian ridge on the mean-imputed log features, missing indicators and a class
-one-hot, with intervals taken from the posterior predictive.
+Bayesian ridge on the mean-imputed log features, missing indicators, the count of
+observed features and a class one-hot, with intervals taken from the posterior
+predictive (no conformal step). Implemented in `src/test_task/baseline.py`.
 
 | | MIS | Coverage | Width | GMFE | CE |
 |---|---|---|---|---|---|
