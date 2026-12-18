@@ -1,6 +1,6 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T16:24:42+00:00",
+  "updated": "2026-12-18T16:25:10+00:00",
   "entries": [
     {
       "id": "issue-4",
@@ -17,6 +17,23 @@
         "width": 1.096428,
         "gmfe": 1.30544,
         "cross_entropy": 0.647337
+      }
+    },
+    {
+      "id": "issue-5",
+      "name": "NICO: Noise-informed, class-aware outlier mixture (good faith)",
+      "user": "pnkraemer",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/5",
+      "baseline": false,
+      "tag": "",
+      "submitted": "2026-12-18T16:25:10+00:00",
+      "metrics": {
+        "mis": 1.59911,
+        "coverage": 0.906,
+        "width": 1.1499,
+        "gmfe": 1.315891,
+        "cross_entropy": 0.664348
       }
     },
     {
