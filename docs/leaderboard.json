@@ -1,7 +1,24 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T10:54:55+00:00",
+  "updated": "2026-12-18T13:57:06+00:00",
   "entries": [
+    {
+      "id": "issue-3",
+      "name": "EUGENE - Estimated Uncertainty via Gaussian EM with Noisy E…",
+      "user": "eugene",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/3",
+      "baseline": false,
+      "tag": "",
+      "submitted": "2026-12-18T13:57:06+00:00",
+      "metrics": {
+        "mis": 1.602555,
+        "coverage": 0.936,
+        "width": 1.286625,
+        "gmfe": 1.313704,
+        "cross_entropy": 0.662675
+      }
+    },
     {
       "id": "reference-oracle",
       "name": "Oracle",
