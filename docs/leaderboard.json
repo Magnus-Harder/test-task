@@ -1,7 +1,24 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T17:23:37+00:00",
+  "updated": "2026-12-18T17:24:00+00:00",
   "entries": [
+    {
+      "id": "issue-8",
+      "name": "NICO2: The Return (bad faith)",
+      "user": "pnkraemer",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/8",
+      "baseline": false,
+      "tag": "",
+      "submitted": "2026-12-18T17:24:00+00:00",
+      "metrics": {
+        "mis": 1.387943,
+        "coverage": 0.916,
+        "width": 1.019221,
+        "gmfe": 1.276578,
+        "cross_entropy": 0.666672
+      }
+    },
     {
       "id": "issue-7",
       "name": "NICO2: The Return (good faith)",
