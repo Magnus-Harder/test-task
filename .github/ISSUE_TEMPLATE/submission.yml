@@ -1,0 +1,39 @@
+name: Leaderboard submission
+description: Submit your filled-in test_public.csv to be scored and added to the leaderboard.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill the four empty columns of `test_public.csv` — `predicted_target`, `lower_bound`,
+        `upper_bound` (90% interval) and `predicted_flipflop_prob` — **in raw units**, keeping
+        every row in its original order. A bot scores the file within a couple of minutes,
+        replies here, closes the issue and adds you to the leaderboard.
+
+        Validate the format locally first: `uv run benchmark-score my_submission.csv --check`.
+  - type: input
+    id: name
+    attributes:
+      label: Submission name
+      description: Shown on the leaderboard (max 60 characters), e.g. your team or model name.
+      placeholder: "Quantile GBM + conformal"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Method description
+      description: Optional, one or two sentences (max 280 characters shown). A link to code is welcome.
+    validations:
+      required: false
+  - type: textarea
+    id: file
+    attributes:
+      label: Submission file
+      description: |
+        **Drag and drop your filled `test_public.csv` into this box** (or click to attach).
+        Wait until the upload finishes and a `https://github.com/user-attachments/files/...` link appears.
+      placeholder: Drop the CSV file here
+    validations:
+      required: true

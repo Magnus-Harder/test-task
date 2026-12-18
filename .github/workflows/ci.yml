@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANSWER_KEY_PASSPHRASE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Decrypt answer key (enables the end-to-end baseline test)
+        env:
+          ANSWER_KEY_PASSPHRASE: ${{ secrets.ANSWER_KEY_PASSPHRASE }}
+        if: env.HAS_KEY == 'true'
+        run: scripts/decrypt_key.sh simulation/test.csv
+      - run: uv run pytest -q

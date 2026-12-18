@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Benchmark answer key: NEVER commit the plaintext ---
+# Only the encrypted simulation/test.csv.gpg is committed (see scripts/encrypt_key.sh).
+simulation/test.csv
+# The generator notebook is seeded and can reproduce test.csv exactly.
+simulation/halflife-uq-benchmark.ipynb
+simulation/synthetic_half_life_data.csv

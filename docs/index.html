@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-Source Regression with Uncertainty — Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cross-Source Regression with Uncertainty</h1>
+    <p class="lede">
+      Predict a positive continuous target from six noisy, heavily-missing predictors and
+      give a 90% interval. Entries are ranked by <strong>mean interval score (MIS)</strong>
+      in log space — lower is better.
+    </p>
+    <nav class="actions">
+      <a class="button primary" id="submit-link" href="#">Submit a result</a>
+      <a class="button" id="train-link" href="#" download>train.csv</a>
+      <a class="button" id="public-link" href="#" download>test_public.csv</a>
+      <a class="button" id="repo-link" href="#">Rules &amp; code</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="table-wrap">
+      <table id="board" aria-describedby="updated">
+        <thead>
+          <tr>
+            <th data-key="rank" class="num">#</th>
+            <th data-key="name">Submission</th>
+            <th data-key="mis" class="num sorted" title="Mean interval score (ranked)">MIS ↑</th>
+            <th data-key="coverage" class="num" title="Fraction of targets inside the interval; nominal 0.90">Coverage</th>
+            <th data-key="width" class="num" title="Mean log-interval width">Width</th>
+            <th data-key="gmfe" class="num" title="Geometric mean fold error">GMFE</th>
+            <th data-key="cross_entropy" class="num" title="Flip-flop cross-entropy (not ranked)">CE</th>
+            <th data-key="submitted">Date</th>
+          </tr>
+        </thead>
+        <tbody><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="meta" id="updated"></p>
+
+    <section class="howto">
+      <h2>How to submit</h2>
+      <ol>
+        <li>Download <code>train.csv</code> and <code>test_public.csv</code>.</li>
+        <li>Fill the four empty columns of <code>test_public.csv</code> in <strong>raw units</strong>:
+          <code>predicted_target</code>, <code>lower_bound</code>, <code>upper_bound</code> (90%),
+          <code>predicted_flipflop_prob</code>. Don't sort, filter or reorder rows.</li>
+        <li>Open a <a id="submit-link-2" href="#">submission issue</a>, name your entry and drag the CSV in.</li>
+        <li>A bot replies with your scores within a few minutes and adds you here.</li>
+      </ol>
+      <p class="meta">Metrics are computed on the natural log of the target. MIS =
+        width + (2/α)·misses with α = 0.1. Coverage is coloured by its distance from 0.90.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+name: Score submission
+
+on:
+  issues:
+    types: [opened]
+
+# One submission at a time, so leaderboard commits never race.
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit docs/leaderboard.json
+  issues: write     # comment, label, close
+
+jobs:
+  score:
+    if: >-
+      startsWith(github.event.issue.title, '[Submission]') ||
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --frozen --no-dev
+
+      - name: Decrypt answer key
+        env:
+          ANSWER_KEY_PASSPHRASE: ${{ secrets.ANSWER_KEY_PASSPHRASE }}
+        # Outside the workspace so it can never be committed.
+        run: scripts/decrypt_key.sh "$RUNNER_TEMP/test.csv"
+
+      - name: Score
+        id: score
+        env:
+          # Issue text is passed only through env vars (never ${{ }} inside run:)
+          # to prevent script injection.
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ANSWER_KEY: ${{ runner.temp }}/test.csv
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: uv run --no-sync python -m test_task.github_submission
+
+      - name: Remove answer key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/test.csv"
+
+      - name: Commit leaderboard
+        if: steps.score.outputs.status == 'scored'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/leaderboard.json
+          git commit -m "leaderboard: add submission #${ISSUE_NUMBER}"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && break
+            sleep $((i * 5))
+          done
+
+      - name: Reply and close
+        if: always() && steps.score.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.score.outputs.status }}
+        run: |
+          gh label create submission --color 1d76db --description "Leaderboard submission" 2>/dev/null || true
+          gh label create invalid    --color e4e669 --description "Submission could not be scored" 2>/dev/null || true
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          gh issue edit "$ISSUE_NUMBER" --add-label submission
+          case "$STATUS" in
+            scored)  gh issue close "$ISSUE_NUMBER" --reason completed ;;
+            invalid) gh issue edit "$ISSUE_NUMBER" --add-label invalid
+                     gh issue close "$ISSUE_NUMBER" --reason "not planned" ;;
+            *)       : ;;  # internal error: leave open for a maintainer
+          esac

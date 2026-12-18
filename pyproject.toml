@@ -1,0 +1,29 @@
+[project]
+name = "test-task"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jax",
+    'matplotlib',
+    "numpy>=2.5.5",
+    'pandas',
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+test-task = "test_task:main"
+benchmark-score = "test_task.score:main"
+benchmark-baseline = "test_task.baseline:main"
+benchmark-leaderboard = "test_task.leaderboard:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
