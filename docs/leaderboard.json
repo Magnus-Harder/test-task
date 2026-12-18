@@ -1,7 +1,24 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T16:35:43+00:00",
+  "updated": "2026-12-18T17:23:37+00:00",
   "entries": [
+    {
+      "id": "issue-7",
+      "name": "NICO2: The Return (good faith)",
+      "user": "pnkraemer",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/7",
+      "baseline": false,
+      "tag": "",
+      "submitted": "2026-12-18T17:23:37+00:00",
+      "metrics": {
+        "mis": 1.503896,
+        "coverage": 0.92,
+        "width": 1.105953,
+        "gmfe": 1.290349,
+        "cross_entropy": 0.655705
+      }
+    },
     {
       "id": "issue-4",
       "name": "NICO: Noise-informed, class-aware outlier mixture (bad faith)",
