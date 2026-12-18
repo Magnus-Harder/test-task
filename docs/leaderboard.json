@@ -1,7 +1,24 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T18:25:27+00:00",
+  "updated": "2026-12-18T18:25:53+00:00",
   "entries": [
+    {
+      "id": "issue-10",
+      "name": "I promise it is my last submission (bad faith)",
+      "user": "pnkraemer",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/10",
+      "baseline": false,
+      "tag": "",
+      "submitted": "2026-12-18T18:25:53+00:00",
+      "metrics": {
+        "mis": 1.189364,
+        "coverage": 0.892,
+        "width": 0.830908,
+        "gmfe": 1.238928,
+        "cross_entropy": 0.648419
+      }
+    },
     {
       "id": "issue-9",
       "name": "I promise it is my last submission (good faith)",
