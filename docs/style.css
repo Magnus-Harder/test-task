@@ -123,7 +123,7 @@ tbody tr:hover { background: var(--accent-soft); }
 tbody tr.top td:first-child { box-shadow: inset 3px 0 0 var(--mint); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 td.name { white-space: normal; min-width: 200px; }
-td.name .title { font-weight: 600; }
+td.name .title { font-weight: 600; overflow-wrap: anywhere; }
 td.name a.title { text-decoration: none; }
 td.name a.title:hover { text-decoration: underline; }
 td.name .by, td.name .desc { color: var(--muted); font-size: 13px; }

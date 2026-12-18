@@ -21,7 +21,7 @@ from .score import DEFAULT_KEY, DEFAULT_REFERENCE, markdown_table, score_file
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LEADERBOARD = ROOT / "docs" / "leaderboard.json"
-MAX_NAME = 60
+MAX_NAME = 100
 MAX_DESCRIPTION = 280
 
 

@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from .leaderboard import DEFAULT_LEADERBOARD, add_entry, clean_text, load, rank_of, save
+from .leaderboard import DEFAULT_LEADERBOARD, MAX_NAME, add_entry, clean_text, load, rank_of, save
 from .score import DEFAULT_REFERENCE, markdown_table, score_file
 from .submission import MAX_FILE_BYTES, SubmissionError
 
@@ -84,7 +84,7 @@ def _safe_inline(text: str) -> str:
 def process(env: dict[str, str]) -> tuple[str, str]:
     """Return (status, markdown_comment). status is 'scored' or 'invalid'."""
     fields = parse_issue_form(env.get("ISSUE_BODY", ""))
-    name = clean_text(fields.get(NAME_FIELD, ""), 60)
+    name = clean_text(fields.get(NAME_FIELD, ""), 10_000)  # normalise only; length checked below
     description = fields.get(DESCRIPTION_FIELD, "")
     user = env.get("ISSUE_USER", "unknown")
     number = env.get("ISSUE_NUMBER", "0")
@@ -99,6 +99,11 @@ def process(env: dict[str, str]) -> tuple[str, str]:
 
     if not name:
         return invalid(f"The **{NAME_FIELD}** field is empty.")
+    if len(name) > MAX_NAME:
+        return invalid(
+            f"The **{NAME_FIELD}** is {len(name)} characters; the limit is {MAX_NAME}. "
+            "Shorten it (put details in the method description)."
+        )
 
     with tempfile.TemporaryDirectory() as tmp:
         if env.get("SUBMISSION_FILE"):

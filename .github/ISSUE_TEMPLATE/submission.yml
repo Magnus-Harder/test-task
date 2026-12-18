@@ -16,7 +16,7 @@ body:
     id: name
     attributes:
       label: Submission name
-      description: Shown on the leaderboard (max 60 characters), e.g. your team or model name.
+      description: Shown on the leaderboard (max 100 characters), e.g. your team or model name.
       placeholder: "Quantile GBM + conformal"
     validations:
       required: true

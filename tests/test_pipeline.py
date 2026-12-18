@@ -87,3 +87,27 @@ def test_key_encryption_roundtrip(tmp_path):
     subprocess.run([ROOT / "scripts/encrypt_key.sh", KEY, enc], env=env, check=True)
     subprocess.run([ROOT / "scripts/decrypt_key.sh", dec, enc], env=env, check=True)
     assert dec.read_bytes() == KEY.read_bytes()
+
+
+def test_long_name_is_kept_and_too_long_is_rejected(tmp_path):
+    long_name = "EUGENE - Estimated Uncertainty via Gaussian EM with Noisy Entries"  # 65 chars
+    assert len(long_name) > 60
+    base = {"GITHUB_REPOSITORY": "owner/repo", "ANSWER_KEY": "unused", "LEADERBOARD": str(tmp_path / "lb.json")}
+
+    # Over the limit: rejected with a message, never silently truncated.
+    env = {**base, "ISSUE_BODY": f"### Submission name\n\n{'x' * 101}\n\n### Submission file\n\nnone\n"}
+    status, comment = github_submission.process(env)
+    assert status == "invalid" and "limit is 100" in comment
+
+    # A 65-character name passes the name check (fails later, on the missing attachment).
+    env = {**base, "ISSUE_BODY": f"### Submission name\n\n{long_name}\n\n### Submission file\n\nnone\n"}
+    status, comment = github_submission.process(env)
+    assert "limit is" not in comment and "No CSV attachment" in comment
+
+
+def test_add_entry_does_not_truncate_a_65_char_name():
+    from test_task.leaderboard import add_entry
+
+    name = "E" * 65
+    entry = add_entry({"entries": []}, entry_id="a", name=name, user="u", metrics={"mis": 1.0})
+    assert entry["name"] == name

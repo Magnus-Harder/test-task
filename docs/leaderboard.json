@@ -4,7 +4,7 @@
   "entries": [
     {
       "id": "issue-3",
-      "name": "EUGENE - Estimated Uncertainty via Gaussian EM with Noisy E…",
+      "name": "EUGENE - Estimated Uncertainty via Gaussian EM with Noisy Entries",
       "user": "eugene",
       "description": "",
       "url": "https://github.com/Magnus-Harder/test-task/issues/3",
@@ -23,7 +23,7 @@
       "id": "reference-oracle",
       "name": "Oracle",
       "user": "organisers",
-      "description": "Organiser reference that exploits the data's generative structure; shows what is achievable. Code not published.",
+      "description": "Organiser reference that exploits the data's generative structure. Code not published.",
       "url": "",
       "baseline": true,
       "tag": "reference",
