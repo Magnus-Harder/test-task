@@ -1,6 +1,6 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T09:38:05+00:00",
+  "updated": "2026-12-18T09:50:16+00:00",
   "entries": [
     {
       "id": "baseline-bayesianridge",
@@ -10,6 +10,22 @@
       "url": "",
       "baseline": true,
       "submitted": "2026-12-18T09:38:05+00:00",
+      "metrics": {
+        "mis": 2.653488,
+        "coverage": 0.924,
+        "width": 2.135026,
+        "gmfe": 1.524435,
+        "cross_entropy": 0.565479
+      }
+    },
+    {
+      "id": "issue-2",
+      "name": "Test-submission",
+      "user": "Magnus-Harder",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/2",
+      "baseline": false,
+      "submitted": "2026-12-18T09:50:16+00:00",
       "metrics": {
         "mis": 2.653488,
         "coverage": 0.924,
