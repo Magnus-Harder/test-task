@@ -1,20 +1,20 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T09:04:14+00:00",
+  "updated": "2026-12-18T09:38:05+00:00",
   "entries": [
     {
       "id": "baseline-bayesianridge",
       "name": "BayesianRidge",
       "user": "organisers",
-      "description": "Bayesian ridge on mean-imputed log features, missing indicators and class one-hot; Gaussian posterior-predictive intervals; constant flip-flop probability.",
+      "description": "Bayesian ridge on mean-imputed log features, missing indicators, observed count and class one-hot; Gaussian posterior-predictive intervals; constant flip-flop probability.",
       "url": "",
       "baseline": true,
-      "submitted": "2026-12-18T09:04:14+00:00",
+      "submitted": "2026-12-18T09:38:05+00:00",
       "metrics": {
-        "mis": 2.007938,
-        "coverage": 0.928,
-        "width": 1.673994,
-        "gmfe": 1.428907,
+        "mis": 2.653488,
+        "coverage": 0.924,
+        "width": 2.135026,
+        "gmfe": 1.524435,
         "cross_entropy": 0.565479
       }
     }

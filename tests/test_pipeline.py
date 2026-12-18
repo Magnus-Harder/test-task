@@ -18,7 +18,7 @@ KEY = ROOT / "simulation" / "test.csv"
 needs_key = pytest.mark.skipif(not KEY.exists(), reason="answer key not available")
 
 # Reproduced numbers for the BayesianRidge baseline on the current data.
-EXPECTED = {"mis": 2.008, "coverage": 0.928, "width": 1.674, "gmfe": 1.429, "cross_entropy": 0.565}
+EXPECTED = {"mis": 2.653, "coverage": 0.924, "width": 2.135, "gmfe": 1.524, "cross_entropy": 0.565}
 
 
 @pytest.fixture(scope="module")

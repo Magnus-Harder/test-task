@@ -1,7 +1,9 @@
 """BayesianRidge baseline.
 
-Bayesian ridge on the mean-imputed log features, missing indicators and a class
-one-hot; 90% intervals from the Gaussian posterior predictive (in log space).
+Bayesian ridge on the mean-imputed log features, missing indicators, the count of
+observed features and a class one-hot (6 + 6 + 1 + 20 = 33 columns, rank 31);
+90% intervals from the Gaussian posterior predictive (in log space), no conformal
+step. Matches the standalone reference implementation.
 The flip-flop probability is a constant at the training base rate.
 
 Usage::
@@ -24,22 +26,23 @@ from .metrics import ALPHA
 
 ROOT = Path(__file__).resolve().parents[2]
 FEATURES = [f"feature_{i}" for i in range(6)]
+N_CLASSES = 20  # levels run 0..19; level 11 is absent
 
 
 class Featurizer:
-    """log -> mean-impute (train means) + missing indicators + class one-hot."""
+    """log -> mean-impute (train means of observed logs) + indicators + count + one-hot."""
 
     def fit(self, df: pd.DataFrame) -> "Featurizer":
-        self.log_means = np.log(df[FEATURES]).mean()
-        self.classes = np.sort(df["class"].unique())
+        self.log_means = np.log(df[FEATURES]).mean()  # NaNs skipped
         return self
 
     def transform(self, df: pd.DataFrame) -> np.ndarray:
         logx = np.log(df[FEATURES])
-        missing = logx.isna().astype(float).to_numpy()
+        observed = logx.notna().to_numpy().astype(float)
         imputed = logx.fillna(self.log_means).to_numpy()
-        onehot = (df["class"].to_numpy()[:, None] == self.classes[None, :]).astype(float)
-        return np.hstack([imputed, missing, onehot])
+        count = observed.sum(axis=1, keepdims=True)
+        onehot = np.eye(N_CLASSES)[df["class"].to_numpy(int)]
+        return np.hstack([imputed, observed, count, onehot])
 
 
 def predict(train: pd.DataFrame, test: pd.DataFrame, alpha: float = ALPHA) -> pd.DataFrame:
