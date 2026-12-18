@@ -1,7 +1,7 @@
 [project]
 name = "test-task"
 version = "0.1.0"
-description = "Add your description here"
+description = "Scoring, baseline and leaderboard tooling for the cross-source regression with uncertainty benchmark"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -14,7 +14,6 @@ dependencies = [
 ]
 
 [project.scripts]
-test-task = "test_task:main"
 benchmark-score = "test_task.score:main"
 benchmark-baseline = "test_task.baseline:main"
 benchmark-leaderboard = "test_task.leaderboard:main"

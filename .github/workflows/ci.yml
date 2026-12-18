@@ -14,8 +14,8 @@ jobs:
     env:
       HAS_KEY: ${{ secrets.ANSWER_KEY_PASSPHRASE != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen

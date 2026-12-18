@@ -62,6 +62,7 @@ def add_entry(
     description: str = "",
     url: str = "",
     baseline: bool = False,
+    tag: str = "",
     submitted: str | None = None,
 ) -> dict:
     """Add (or replace, if ``entry_id`` already exists) one leaderboard row."""
@@ -72,6 +73,7 @@ def add_entry(
         "description": clean_text(description, MAX_DESCRIPTION),
         "url": url,
         "baseline": baseline,
+        "tag": clean_text(tag, 20) or ("baseline" if baseline else ""),
         "submitted": submitted or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "metrics": {k: (None if v is None else round(float(v), 6)) for k, v in metrics.items()},
     }
@@ -88,7 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     add.add_argument("--user", default="organisers")
     add.add_argument("--description", default="")
     add.add_argument("--id", help="entry id (default: baseline-<name> or local-<name>)")
-    add.add_argument("--baseline", action="store_true")
+    add.add_argument("--baseline", action="store_true", help="mark as an organiser reference row")
+    add.add_argument("--tag", default="", help='label shown on the row (default "baseline" with --baseline)')
     add.add_argument("--key", type=Path, default=DEFAULT_KEY)
     add.add_argument("--reference", type=Path, default=DEFAULT_REFERENCE)
     add.add_argument("--leaderboard", type=Path, default=DEFAULT_LEADERBOARD)
@@ -105,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         description=args.description,
         metrics=metrics,
         baseline=args.baseline,
+        tag=args.tag,
     )
     save(board, args.leaderboard)
     print(markdown_table(metrics, entry["name"]))

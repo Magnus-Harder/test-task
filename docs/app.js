@@ -79,14 +79,14 @@
     });
 
     for (const e of rows) {
-      const tr = el("tr", e.baseline ? "baseline" : "");
+      const tr = el("tr", e.baseline ? "baseline" : e.rank === 1 ? "top" : "");
       tr.appendChild(el("td", "num rank", String(e.rank)));
 
       const name = el("td", "name");
       const title = e.url ? el("a", "title", e.name) : el("span", "title", e.name);
       if (e.url && /^https:\/\/github\.com\//.test(e.url)) title.href = e.url;
       name.appendChild(title);
-      if (e.baseline) name.appendChild(el("span", "tag", "baseline"));
+      if (e.baseline) name.appendChild(el("span", "tag", e.tag || "baseline"));
       if (e.user) name.appendChild(el("span", "by", " · " + e.user));
       if (e.description) name.appendChild(el("span", "desc", e.description));
       tr.appendChild(name);

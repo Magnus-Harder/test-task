@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from test-task!")
+"""Cross-source regression with uncertainty: benchmark tooling."""
