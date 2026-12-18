@@ -1,6 +1,6 @@
 {
   "rank_metric": "mis",
-  "updated": "2026-12-18T16:25:10+00:00",
+  "updated": "2026-12-18T16:35:43+00:00",
   "entries": [
     {
       "id": "issue-4",
@@ -17,6 +17,23 @@
         "width": 1.096428,
         "gmfe": 1.30544,
         "cross_entropy": 0.647337
+      }
+    },
+    {
+      "id": "issue-6",
+      "name": "EUGENE2 - Estimated Uncertainty via Gaussian EM with Noisy Entries v2",
+      "user": "eugene",
+      "description": "",
+      "url": "https://github.com/Magnus-Harder/test-task/issues/6",
+      "baseline": false,
+      "tag": "",
+      "submitted": "2026-12-18T16:35:43+00:00",
+      "metrics": {
+        "mis": 1.596754,
+        "coverage": 0.882,
+        "width": 1.093631,
+        "gmfe": 1.313704,
+        "cross_entropy": 0.662675
       }
     },
     {
